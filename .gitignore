@@ -1,6 +1,6 @@
-# Gitignore
-
+# .git
 .gitignore
+.gitattributes
 
 # Entorno virtual y cachés de Python
 .venv/
