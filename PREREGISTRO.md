@@ -170,4 +170,4 @@ Por tanto, **la ausencia de diferencias significativas no demuestra que no haya 
 
 ## Desviaciones
 
-_Ninguna por ahora._
+- **2026-12-10, antes de ejecutar ninguna llamada (aclaración, no cambia el diseño):** el piloto y el estudio completo se ejecutarán en un ordenador distinto del usado para preparar el código, con tarjeta gráfica. Las 924 llamadas del estudio completo se harán todas en el mismo equipo y con las mismas versiones de los modelos y de Ollama. Cada respuesta registra el sistema, el procesador y la fracción del modelo cargada en la GPU, además del digest del modelo y la versión de Ollama, para poder comprobarlo.

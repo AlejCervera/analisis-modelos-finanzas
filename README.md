@@ -34,26 +34,25 @@ Resumen. El detalle completo está en [PREREGISTRO.md](PREREGISTRO.md), escrito 
 
 ## Cómo reproducirlo
 
-Requisitos: [Ollama](https://ollama.com/download), Python 3.13 y unos 15 GB de disco para los modelos. Comandos para Bash (en Windows, Git Bash):
+Requisitos: [Ollama](https://ollama.com/download), Python 3.13, unos 15 GB de disco para los modelos y, recomendable, una tarjeta gráfica (solo con el procesador cada respuesta tarda decenas de segundos). Comandos para Bash (en Windows, Git Bash):
 
 ```bash
-# 1. Modelos
-ollama pull qwen3:8b
-ollama pull llama3.1:8b
-ollama pull mistral:7b
-
-# 2. Entorno
-python -m venv .venv
+# 1. Entorno, comprobación de Ollama y descarga de modelos (pregunta antes de cada descarga)
+bash preparar_entorno.sh
 source .venv/Scripts/activate   # en Linux/macOS: source .venv/bin/activate
-pip install -r requirements.txt
 
-# 3. Ejecución (reanudable: si se corta, vuelve a lanzar el mismo comando)
-python -m src.ejecucion --modo piloto     # 60 llamadas de prueba (no se analizan)
-python -m src.ejecucion --modo completo   # 924 llamadas
+# 2. Piloto: 60 llamadas de prueba (no se analizan) y resumen técnico
+python -m src.ejecucion --modo piloto
+python -m src.resumen_piloto
+
+# 3. Estudio completo: 924 llamadas. Reanudable: si se corta, vuelve a lanzar el mismo comando
+python -m src.ejecucion --modo completo
 
 # 4. Análisis: genera tablas en data/processed/ y figuras en figures/
 python -m nbconvert --to notebook --execute --inplace analisis.ipynb
 ```
+
+Si prefieres hacerlo a mano en lugar de con `preparar_entorno.sh`: `python -m venv .venv`, `pip install -r requirements.txt` y `ollama pull` de cada modelo.
 
 ## Estructura
 
@@ -63,6 +62,8 @@ src/config.py         modelos, condiciones, nombres y repeticiones
 src/prompts.py        plantilla del prompt y esquema JSON
 src/validacion.py     validación de respuestas (sin corregir ni descartar)
 src/ejecucion.py      llamadas a Ollama, guardado incremental y reanudación
+src/resumen_piloto.py comprobación técnica del piloto (validez, tiempos, ejemplos)
+preparar_entorno.sh   crea el entorno, comprueba Ollama y descarga los modelos
 src/analisis.py       tests estadísticos y figuras
 analisis.ipynb        análisis preregistrado + exploratorios marcados
 data/raw/             respuestas crudas (una línea JSON por llamada)

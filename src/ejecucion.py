@@ -13,6 +13,7 @@ Uso (desde la raíz del repositorio, con el entorno virtual activado):
 import argparse
 import json
 import os
+import platform
 import random
 import sys
 import time
@@ -120,6 +121,29 @@ def metadatos_modelos(cliente: ollama.Client, modelos: list[str]) -> dict:
     return meta
 
 
+def info_equipo() -> dict:
+    """Sistema y procesador (sin nombre del equipo ni del usuario)."""
+    return {
+        "sistema": platform.platform(),
+        "procesador": platform.processor() or platform.machine(),
+        "python": platform.python_version(),
+    }
+
+
+def fraccion_gpu(cliente: ollama.Client, modelo: str) -> float | None:
+    """Fracción del modelo cargada en la memoria de la tarjeta gráfica (1 = todo en GPU).
+
+    Afecta a la latencia, no a las respuestas, pero se registra para interpretarla.
+    """
+    try:
+        for m in cliente.ps().models:
+            if m.model == modelo and m.size:
+                return round(m.size_vram / m.size, 3)
+    except Exception:
+        pass
+    return None
+
+
 def version_ollama(host: str) -> str:
     try:
         return httpx.get(f"{host}/api/version", timeout=5).json().get("version", "desconocida")
@@ -186,6 +210,8 @@ def main() -> None:
     except (httpx.ConnectError, ConnectionError):
         sys.exit(f"No se puede conectar con Ollama en {args.host}. ¿Está arrancado?")
     v_ollama = version_ollama(args.host)
+    equipo = info_equipo()
+    gpu: dict[str, float | None] = {}  # se mide tras la primera llamada de cada modelo
 
     plan = generar_plan(args.modo)
     hechos = ids_hechos(ruta)
@@ -215,6 +241,8 @@ def main() -> None:
                          "lanzar el script: reanudará donde se quedó.")
             continue
         errores_seguidos = 0
+        if llamada["modelo"] not in gpu:
+            gpu[llamada["modelo"]] = fraccion_gpu(cliente, llamada["modelo"])
 
         val = validar(cruda)
         modelo_meta = meta[llamada["modelo"]]
@@ -241,6 +269,8 @@ def main() -> None:
             "motivos_invalidez": val["motivos"],
             "latencia_s": round(latencia, 3),
             "metricas_ollama": metricas,
+            "equipo": equipo,
+            "fraccion_gpu": gpu[llamada["modelo"]],
         }
         guardar(ruta, registro)
 
