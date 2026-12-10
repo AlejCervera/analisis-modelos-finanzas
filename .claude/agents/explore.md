@@ -1,5 +1,5 @@
 ---
-name: explore
+name: Explore
 description: Lee y explora el proyecto sin modificarlo. Úsalo para localizar archivos, entender la estructura del código, encontrar dónde se implementa algo o resumir cómo funciona una parte del proyecto.
 model: haiku
 tools: Read, Glob, Grep
