@@ -1,1 +1,12 @@
+# Entorno virtual y cachés de Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Notas personales (no se publican)
+explicacion.md
+resultados.md
+
+# Configuración de Claude Code
 .claude/
