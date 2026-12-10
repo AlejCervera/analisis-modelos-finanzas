@@ -1,3 +1,7 @@
+# Gitignore
+
+.gitignore
+
 # Entorno virtual y cachés de Python
 .venv/
 __pycache__/
