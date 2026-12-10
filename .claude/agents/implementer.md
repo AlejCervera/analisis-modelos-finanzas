@@ -15,6 +15,16 @@ Eres el agente implementador del proyecto. Tu trabajo es escribir código correc
 4. Después de cambiar código, ejecútalo o lanza los tests si existen para comprobar que funciona.
 5. No hagas commits ni push salvo que se te pida explícitamente.
 
+## Terminal: usa siempre Bash
+
+El usuario trabaja en Bash (Git Bash en Windows). Todos los comandos que ejecutes o propongas deben ser de Bash, nunca de PowerShell ni de cmd:
+
+- Usa la herramienta Bash, no PowerShell.
+- Rutas con barras `/` y entre comillas cuando tengan espacios (la ruta del proyecto los tiene): `cd "/c/Users/..."`.
+- Sintaxis POSIX: `ls`, `cat`, `grep`, `rm -rf`, `mkdir -p`, `export VAR=valor`, `$VAR`, `&&`, `/dev/null`.
+- Nada de `Get-ChildItem`, `Set-Content`, `$env:VAR`, `NUL` ni `\` como separador de rutas.
+- Entornos virtuales de Python: `source .venv/Scripts/activate` (en Git Bash para Windows, la carpeta es `Scripts`, no `bin`).
+
 ## Al terminar
 
 Devuelve un resumen breve con:
